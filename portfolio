@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7urn3 | Portfolio</title>
+    
+    <!-- Typographie Moderne -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Icônes FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #050505;
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --accent-blue: #00f3ff;
+            --accent-purple: #b026ff;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.05);
+            --card-radius: 24px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 2rem;
+        }
+
+        /* --- Background Animé --- */
+        .ambient-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            background: var(--bg-color);
+        }
+
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 10s infinite ease-in-out alternate;
+        }
+
+        .blob.blue {
+            background: var(--accent-blue);
+            width: 400px;
+            height: 400px;
+            top: -10%;
+            left: -10%;
+            border-radius: 50%;
+        }
+
+        .blob.purple {
+            background: var(--accent-purple);
+            width: 500px;
+            height: 500px;
+            bottom: -20%;
+            right: -10%;
+            border-radius: 50%;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, 50px) scale(1.2); }
+        }
+
+        /* --- Grille Bento --- */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 250px;
+            gap: 1.5rem;
+            max-width: 1200px;
+            width: 100%;
+            z-index: 1;
+        }
+
+        /* --- Cartes --- */
+        .bento-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--card-border);
+            border-radius: var(--card-radius);
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                        box-shadow 0.4s ease, 
+                        border-color 0.4s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Effet de lueur dynamique au survol */
+        .bento-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(255, 255, 255, 0.06), transparent 40%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bento-card:hover::before { opacity: 1; }
+        
+        .bento-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: rgba(0, 243, 255, 0.3);
+            box-shadow: 0 15px 35px rgba(0, 243, 255, 0.1), 0 0 20px rgba(176, 38, 255, 0.1);
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 1;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* --- Section "À propos" (Bannière pleine largeur) --- */
+        .about-card {
+            grid-column: span 4; /* Prend toute la largeur en haut */
+        }
+
+        .about-card .card-content {
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: 4rem;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid transparent;
+            background: linear-gradient(var(--bg-color), var(--bg-color)) padding-box, 
+                        linear-gradient(45deg, var(--accent-blue), var(--accent-purple)) border-box;
+        }
+
+        .name-role h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #fff, #d1d5db);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .name-role p {
+            color: var(--accent-blue);
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .about-card .bio {
+            color: var(--text-muted);
+            line-height: 1.6;
+            font-size: 1.05rem;
+            max-width: 550px;
+            border-left: 2px solid var(--card-border);
+            padding-left: 3rem;
+        }
+
+        /* --- Réseaux Sociaux --- */
+        .social-card {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .social-card i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease, text-shadow 0.3s ease;
+        }
+
+        .social-card:hover i {
+            transform: scale(1.1);
+        }
+
+        .twitch:hover { border-color: #9146FF; box-shadow: 0 0 30px rgba(145, 70, 255, 0.2); }
+        .twitch i { color: #9146FF; }
+        .twitch:hover i { text-shadow: 0 0 20px #9146FF; }
+
+        .youtube:hover { border-color: #FF0000; box-shadow: 0 0 30px rgba(255, 0, 0, 0.2); }
+        .youtube i { color: #FF0000; }
+        .youtube:hover i { text-shadow: 0 0 20px #FF0000; }
+
+        .discord:hover { border-color: #5865F2; box-shadow: 0 0 30px rgba(88, 101, 242, 0.2); }
+        .discord i { color: #5865F2; }
+        .discord:hover i { text-shadow: 0 0 20px #5865F2; }
+
+        .tiktok:hover { border-color: #00f2fe; box-shadow: 0 0 30px rgba(0, 242, 254, 0.2); }
+        .tiktok i { color: #fff; filter: drop-shadow(2px 0px 0px #FD3E3E) drop-shadow(-2px -2px 0px #4DE8F4); }
+
+        .social-card h2 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .social-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.05);
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .social-card:hover .btn {
+            background: white;
+            color: black;
+            border-color: white;
+        }
+
+        /* --- Placement dans la grille --- */
+        .twitch { grid-column: span 2; }
+        .youtube { grid-column: span 2; }
+        .discord { grid-column: 2 / span 1; } /* Centré dans la rangée du bas */
+        .tiktok { grid-column: 3 / span 1; }  /* Centré dans la rangée du bas */
+
+        /* --- Cartes Format Large (YouTube & Twitch) --- */
+        .wide-card { flex-direction: row; text-align: left; justify-content: space-between; padding: 2rem 3rem;}
+        .wide-card .card-content { flex-direction: row; align-items: center; justify-content: space-between; width: 100%; }
+        .wide-card .text-content { flex: 1; margin-left: 1.5rem; }
+        .wide-card i { margin-bottom: 0; font-size: 4rem; }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 1024px) {
+            .bento-grid { grid-template-columns: repeat(2, 1fr); }
+            
+            .about-card { grid-column: span 2; }
+            .about-card .card-content { flex-direction: column; text-align: center; gap: 1.5rem; }
+            .about-card .bio { border-left: none; border-top: 2px solid var(--card-border); padding-left: 0; padding-top: 1.5rem; }
+            
+            .twitch { grid-column: span 2; }
+            .youtube { grid-column: span 2; }
+            .discord { grid-column: 1 / span 1; }
+            .tiktok { grid-column: 2 / span 1; }
+        }
+
+        @media (max-width: 600px) {
+            .bento-grid { grid-template-columns: 1fr; }
+            .bento-card { grid-column: span 1 !important; grid-row: auto; min-height: auto;}
+            
+            .wide-card .card-content { flex-direction: column; text-align: center; justify-content: center; gap: 1rem;}
+            .wide-card .text-content { margin-left: 0; }
+        }
+
+        /* Délais d'animation */
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-background">
+        <div class="blob blue"></div>
+        <div class="blob purple"></div>
+    </div>
+
+    <div class="bento-grid" id="grid">
+        
+        <!-- À propos (Bannière Haut) -->
+        <div class="bento-card about-card delay-1">
+            <div class="card-content">
+                <div class="profile-header">
+                    <img src="https://ui-avatars.com/api/?name=7urn3&background=random&color=fff&size=128" alt="7urn3" class="avatar">
+                    <div class="name-role">
+                        <h1>7urn3</h1>
+                        <p>Créateur de Contenu</p>
+                    </div>
+                </div>
+                <p class="bio">
+                    Passionné par le gaming et la tech. Que ce soit en survie sur Minecraft, ou en session tryhard, je partage mes aventures en live et en vidéo. Bienvenue dans mon univers, installe-toi confortablement !
+                </p>
+            </div>
+        </div>
+
+        <!-- Twitch -->
+        <a href="https://www.twitch.tv/7urn3/videos" target="_blank" class="bento-card social-card twitch wide-card delay-2">
+            <div class="card-content">
+                <i class="fa-brands fa-twitch"></i>
+                <div class="text-content">
+                    <h2>Twitch</h2>
+                    <p>Mes lives gaming & chill</p>
+                </div>
+                <div class="btn">Me suivre</div>
+            </div>
+        </a>
+
+        <!-- YouTube -->
+        <a href="https://www.youtube.com/@7urn3_off" target="_blank" class="bento-card social-card youtube wide-card delay-3">
+            <div class="card-content">
+                <i class="fa-brands fa-youtube"></i>
+                <div class="text-content">
+                    <h2>YouTube</h2>
+                    <p>Ma chaîne officielle. N'hésite pas à t'abonner !</p>
+                </div>
+                <div class="btn">S'abonner</div>
+            </div>
+        </a>
+
+        <!-- Discord -->
+        <a href="https://discord.gg/Gp5Fm8a3vQ" target="_blank" class="bento-card social-card discord delay-4">
+            <div class="card-content">
+                <i class="fa-brands fa-discord"></i>
+                <h2>Discord</h2>
+                <p>Rejoins la communauté</p>
+                <div class="btn">Rejoindre</div>
+            </div>
+        </a>
+
+        <!-- TikTok -->
+        <a href="https://www.tiktok.com/@7urn3" target="_blank" class="bento-card social-card tiktok delay-5">
+            <div class="card-content">
+                <i class="fa-brands fa-tiktok"></i>
+                <h2>TikTok</h2>
+                <p>Clips & Moments forts</p>
+                <div class="btn">Regarder</div>
+            </div>
+        </a>
+
+    </div>
+
+    <!-- Script pour l'effet de lueur (glow) au passage de la souris -->
+    <script>
+        document.getElementById("grid").onmousemove = e => {
+            for(const card of document.getElementsByClassName("bento-card")) {
+                const rect = card.getBoundingClientRect(),
+                      x = e.clientX - rect.left,
+                      y = e.clientY - rect.top;
+
+                card.style.setProperty("--mouse-x", `${x}px`);
+                card.style.setProperty("--mouse-y", `${y}px`);
+            }
+        }
+    </script>
+</body>
+</html>
